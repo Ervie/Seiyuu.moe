@@ -22,7 +22,7 @@ Seiyuu.moe helps users discover connections between Japanese voice actors and an
 
 ## External Services
 
-- The frontend talks to the backend API configured in `App/nuxt.config.js`.
+- The frontend talks to the backend API configured in `App/nuxt.config.js` (`API_URL` / `BASE_URL` at build time, localhost by default).
 - The backend uses Tenrai for MAL data access.
 - Infrastructure projects include AWS S3 and SQS integrations for background job workflows.
 - Database access is implemented with Entity Framework Core and Pomelo MySQL.

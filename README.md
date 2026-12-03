@@ -31,6 +31,8 @@ npm run start
 
 Require npm, vue and nuxt installed.
 
+The API and site URLs are inlined at build time from the `API_URL` and `BASE_URL` environment variables (defaults point to localhost, see `App/nuxt.config.js`).
+
 ### API
 
 ``` bash
@@ -46,6 +48,22 @@ dotnet SeiyuuMoe.API.dll
 ```
 
 Require .Net 10.0 installed.
+
+## Deployment
+
+Both apps are deployed to the on-premise Ubuntu server over SSH by a single script. Each script reads its settings from a git-ignored `.env` next to it (copy `.env.template`) and always prompts for the password; nothing secret is stored.
+
+``` bash
+# API: publishes, syncs and restarts the seiyuu-moe-api service
+API/Deploy/deploy-api.sh
+
+# App: syncs sources, builds on the server, restarts seiyuu-moe-app, checks the site responds
+App/Deploy/deploy-app.sh
+App/Deploy/deploy-app.sh --check    # log in and run pre-flight checks only
+App/Deploy/deploy-app.sh --install  # also run `npm ci` on the server
+```
+
+The app deploy keeps the previous `.nuxt` build and restores it if the build or the health check fails. One-time server setup (systemd unit `App/Deploy/seiyuu-moe-app.service`, file ownership) is described in `docs/ARCHITECTURE.md`.
 
 ## Features
 

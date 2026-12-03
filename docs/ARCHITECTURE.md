@@ -12,6 +12,20 @@ Seiyuu.moe is split into a Nuxt frontend under `App/` and a .NET backend under `
 - `plugins/` wires Vuetify, Vuelidate, Font Awesome, Google Analytics, and shared mixin helpers.
 - `nuxt.config.js` defines universal rendering, global styles, modules, environment defaults, and webpack customizations.
 
+## Deployment
+
+The API (`API/Deploy/deploy-api.sh`) and the frontend (`App/Deploy/deploy-app.sh`) run as systemd services (`seiyuu-moe-api`, `seiyuu-moe-app`) on one Ubuntu server, behind a reverse proxy (the app listens on `localhost:3000`, the API on `localhost:5000`). AWS resources are deployed separately with the PowerShell scripts in `API/Deploy/`.
+
+`deploy-app.sh` prompts for the password, rsyncs `App/` (excluding `node_modules`, `.nuxt`, `dist`, `Deploy`, `.env`), stops the service, builds on the server with `API_URL`/`BASE_URL` from `Deploy/.env`, restarts the service and polls `HEALTH_URL`. It refuses to run if `package.json` and the server's installed Nuxt major version differ, and restores the previous `.nuxt` build on any failure. The server runs Node 18, so builds need `NODE_OPTIONS=--openssl-legacy-provider` (webpack 4).
+
+One-time server setup for the app service:
+
+- `sudo chown -R <user>:<user> <app dir>` (earlier builds were run with `sudo` and left root-owned files).
+- Stop the old manually started `npm run start` process and remove its autostart entry (`~/.config/autostart/npm.desktop`).
+- `sudo cp App/Deploy/seiyuu-moe-app.service /etc/systemd/system/`, adjust paths if needed, then `sudo systemctl daemon-reload && sudo systemctl enable --now seiyuu-moe-app`.
+
+`package-lock.json` and `yarn.lock` still pin Nuxt 3.1.2 while the code is Nuxt 2, so `--install` refuses to run until the lockfile is regenerated for Nuxt 2.
+
 ## Backend Projects
 
 `API/Directory.Build.props` sets the shared target framework to `net10.0`, and `API/Directory.Packages.props` centrally manages package versions.

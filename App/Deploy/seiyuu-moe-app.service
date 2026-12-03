@@ -1,0 +1,15 @@
+[Unit]
+Description=SeiyuuMoe App (Nuxt)
+After=network.target
+
+[Service]
+WorkingDirectory=/home/ervie/Documents/SeiyuuMoe/Seiyuu.moe/App
+ExecStart=/home/ervie/Documents/SeiyuuMoe/Seiyuu.moe/App/node_modules/.bin/nuxt start
+Restart=always
+RestartSec=5
+SyslogIdentifier=seiyuu-moe-app
+User=ervie
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

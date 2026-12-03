@@ -30,9 +30,11 @@ module.exports = {
     ],
   },
 
+  // Inlined at build time. Production values are supplied by Deploy/deploy-app.sh
+  // through the BASE_URL / API_URL environment variables.
   env: {
-    baseUrl: "http://localhost:3000",
-    apiUrl: "https://localhost:5001",
+    baseUrl: process.env.BASE_URL || "http://localhost:3000",
+    apiUrl: process.env.API_URL || "https://localhost:5001",
   },
 
   /*
