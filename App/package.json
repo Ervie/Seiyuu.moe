@@ -23,7 +23,7 @@
     "@nuxtjs/axios": "^5.12.1",
     "axios": "^0.21.2",
     "decode-html": "^2.0.0",
-    "npm": "^9.4.1",
+    "npm": "^12.2.3",
     "nuxt": "^2.14.2",
     "nuxt-clipboard2": "^0.2.1",
     "vuelidate": "^0.7.5",
